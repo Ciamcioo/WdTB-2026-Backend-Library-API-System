@@ -47,6 +47,7 @@ public class UserAccount {
     @Column(name = "role", nullable = false, length = 20)
     private AccountRole role;
 
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 

@@ -4,12 +4,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import pl.wsb.las.library.domain.BookTypeGroupingByDO;
+import pl.wsb.las.library.domain.BookTypeGrouping;
 import pl.wsb.las.library.entity.Author;
 import pl.wsb.las.library.entity.Book;
 import pl.wsb.las.library.entity.Type;
 import java.util.List;
-import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -40,8 +39,7 @@ class BookRepositoryTest {
         Type mostPopularType = Type.FANTASY;
         Type leastPopularType = Type.THRILLER;
 
-       List<BookTypeGroupingByDO> expectedGroupBy = repository.groupByBookingType();
-       expectedGroupBy.forEach(obj -> System.out.println(Objects.requireNonNull(obj).toString()));
+       List<BookTypeGrouping> expectedGroupBy = repository.groupByBookingType();
 
        assertEquals(mostPopularType, expectedGroupBy.getFirst().getType());
        assertEquals(leastPopularType, expectedGroupBy.getLast().getType());

@@ -7,7 +7,6 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import lombok.Getter;
@@ -46,5 +45,24 @@ public class Book {
 
     public Book() {
         // required by JPA
+    }
+
+    public Book(Long isbn, String title, Author author, Long pages, Integer publishYear, Type type) {
+        this.isbn = isbn;
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.publishYear = publishYear;
+        this.type = type;
+    }
+
+    public Book(Long isbn, String title, Author author, Long pages, Integer publishYear, Type type, List<Rent> rents) {
+        this.isbn = isbn;
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.publishYear = publishYear;
+        this.type = type;
+        this.rents = rents;
     }
 }

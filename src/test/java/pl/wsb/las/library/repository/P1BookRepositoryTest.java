@@ -1,0 +1,44 @@
+package pl.wsb.las.library.repository;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import pl.wsb.las.library.entity.Author;
+import pl.wsb.las.library.entity.Book;
+import pl.wsb.las.library.entity.Type;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@DataJpaTest
+public class P1BookRepositoryTest {
+
+    @Autowired
+    private BookRepository repository;
+
+    @Test
+    @DisplayName("P1 Jakie książki napisał autor o podanym nazwisku? Od najnowszego roku wydania.")
+    void shouldFetchBooksByAuthorLastNameSortedByTheYearOfPublishDesc() {
+        String lastName = "Sapkowski";
+        List<Book> sapkowskiBooks = List.of(
+                new Book(9788375780635L, "Ostatnie życzenie", new Author("Andrzej", lastName), 332L, 1993, Type.FANTASY),
+                new Book(9788375780642L, "Miecz przeznaczenia", new Author("Andrzej", lastName), 384L, 1992, Type.FANTASY)
+        );
+        List<Book> expectedBooks = repository.findBooksByAuthor_LastNameOrderByPublishYearDesc(lastName);
+
+        assertBookDetails(sapkowskiBooks.get(0), expectedBooks.get(0));
+        assertBookDetails(sapkowskiBooks.get(1), expectedBooks.get(1));
+    }
+
+    private void assertBookDetails(Book expectedBook, Book testedBook) {
+        assertEquals(expectedBook.getIsbn(), testedBook.getIsbn());
+        assertEquals(expectedBook.getTitle(), testedBook.getTitle());
+        assertEquals(expectedBook.getAuthor().getFirstName(), testedBook.getAuthor().getFirstName());
+        assertEquals(expectedBook.getAuthor().getLastName(), testedBook.getAuthor().getLastName());
+        assertEquals(expectedBook.getPages(), testedBook.getPages());
+        assertEquals(expectedBook.getPublishYear(), testedBook.getPublishYear());
+    }
+
+}

@@ -35,4 +35,22 @@ public class Author {
 
     @OneToMany(mappedBy = "author")
     private List<Book> books;
+
+    public Author() {
+        // required by JPA
+    }
+
+    public Author(String firstName, String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
+    public Author(Long id, String firstName, String lastName, LocalDate birthDate, LocalDate deathDate, List<Book> books) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.birthDate = birthDate;
+        this.deathDate = deathDate;
+        this.books = books;
+    }
 }

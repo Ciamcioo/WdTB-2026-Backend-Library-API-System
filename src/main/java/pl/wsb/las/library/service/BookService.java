@@ -1,14 +1,10 @@
 package pl.wsb.las.library.service;
 
-import org.springframework.stereotype.Service;
-import pl.wsb.las.library.repository.BookRepository;
+import pl.wsb.las.library.domain.BookDTO;
 
-@Service
-public class BookService {
+import java.util.List;
 
-    private final BookRepository repository;
+public interface BookService {
 
-    public BookService(final BookRepository repository) {
-       this.repository = repository;
-    }
+    List<BookDTO> getBooksForAuthor(String lastName);
 }

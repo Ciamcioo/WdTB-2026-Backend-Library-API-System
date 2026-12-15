@@ -6,6 +6,7 @@ import pl.wsb.las.library.entity.Author;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 public interface AuthorRepository extends JpaRepository<Author, Long> {
 
@@ -15,4 +16,6 @@ public interface AuthorRepository extends JpaRepository<Author, Long> {
            "AND a.deathDate IS NULL")
     List<Author> findAllAuthorsBornBetweenTimeRangeAndStillAlive(
             LocalDate startDate, LocalDate endDate);
+
+    Optional<Author> findAuthorByFirstNameAndLastName(String firstName, String lastName);
 }

@@ -3,6 +3,8 @@ package pl.wsb.las.library.application;
 import org.springframework.stereotype.Component;
 import pl.wsb.las.library.domain.AddBookDTO;
 import pl.wsb.las.library.domain.BookDTO;
+import pl.wsb.las.library.domain.BookTypeGrouping;
+import pl.wsb.las.library.domain.BookTypeReportDTO;
 import pl.wsb.las.library.entity.Book;
 import pl.wsb.las.library.entity.Type;
 
@@ -29,5 +31,14 @@ class BookMapperImpl implements BookMapper {
         book.setPublishYear(dto.publishYear());
         book.setType(Type.valueOf(dto.type().toUpperCase()));
         return book;
+    }
+
+    @Override
+    public BookTypeReportDTO mapGroupingToBookTypeReportDto(BookTypeGrouping grouping) {
+        return new BookTypeReportDTO(
+                grouping.getType(),
+                grouping.getTypeCount(),
+                grouping.getAvgNumberOfPages()
+        );
     }
 }

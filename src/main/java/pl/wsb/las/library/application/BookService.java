@@ -5,6 +5,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import pl.wsb.las.library.domain.AddBookDTO;
 import pl.wsb.las.library.domain.BookDTO;
+import pl.wsb.las.library.domain.BookTypeGrouping;
+import pl.wsb.las.library.domain.BookTypeReportDTO;
 import pl.wsb.las.library.entity.Author;
 import pl.wsb.las.library.entity.Book;
 import pl.wsb.las.library.repository.BookRepository;
@@ -40,6 +42,32 @@ public class BookService implements BookServiceInterface {
                 .orElse(Collections.emptyList())
                 .stream()
                 .map(mapper::mapEntityToBookDto)
+                .toList();
+    }
+
+    @Override
+    public BookDTO getBookByIsbn(Long isbn) {
+        if (isbn == null) {
+            throw new IllegalArgumentException("ISBN should not be null");
+        }
+
+        Optional<Book> bookOpt = repository.findById(isbn);
+
+        if (bookOpt.isEmpty()) {
+            throw new BookNotFound("Book with ISBN " + isbn + " does not exist.");
+        }
+
+        return mapper.mapEntityToBookDto(bookOpt.get());
+    }
+
+    @Override
+    public List<BookTypeReportDTO> getBookTypeReport() {
+        List<BookTypeGrouping> report = repository.groupByBookingType();
+
+        return Optional.ofNullable(report)
+                .orElse(Collections.emptyList())
+                .stream()
+                .map(mapper::mapGroupingToBookTypeReportDto)
                 .toList();
     }
 
